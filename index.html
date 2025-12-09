@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Protection & Replacement System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #f1f1f1;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #4cc9f0, #4361ee);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #a9a9a9;
+            margin-bottom: 20px;
+        }
+        
+        .video-container {
+            background-color: #0f1525;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease;
+        }
+        
+        .video-container:hover {
+            transform: translateY(-5px);
+        }
+        
+        video {
+            width: 100%;
+            display: block;
+            max-height: 500px;
+            object-fit: contain;
+            background-color: #000;
+        }
+        
+        .video-info {
+            padding: 20px;
+            background-color: rgba(15, 21, 37, 0.9);
+        }
+        
+        .video-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #4cc9f0;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(90deg, #4361ee, #3a0ca3);
+            color: white;
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(67, 97, 238, 0.4);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #f1f1f1;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.85);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+        
+        .modal {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: 20px;
+            padding: 30px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(76, 201, 240, 0.2);
+        }
+        
+        .modal-header {
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .modal-title {
+            font-size: 1.8rem;
+            color: #4cc9f0;
+            margin-bottom: 10px;
+        }
+        
+        .modal-subtitle {
+            color: #a9a9a9;
+            font-size: 1rem;
+        }
+        
+        .input-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #e0e0e0;
+            font-weight: 600;
+        }
+        
+        input[type="password"],
+        input[type="text"],
+        input[type="url"],
+        input[type="file"] {
+            width: 100%;
+            padding: 15px;
+            background-color: rgba(255, 255, 255, 0.07);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #4cc9f0;
+            box-shadow: 0 0 0 3px rgba(76, 201, 240, 0.2);
+        }
+        
+        .btn-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: #a9a9a9;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .btn-close:hover {
+            color: #4cc9f0;
+        }
+        
+        .hint {
+            font-size: 0.9rem;
+            color: #888;
+            margin-top: 5px;
+            text-align: center;
+        }
+        
+        .password-status {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            display: none;
+        }
+        
+        .success {
+            background-color: rgba(46, 204, 113, 0.2);
+            color: #2ecc71;
+            border: 1px solid rgba(46, 204, 113, 0.3);
+        }
+        
+        .error {
+            background-color: rgba(231, 76, 60, 0.2);
+            color: #e74c3c;
+            border: 1px solid rgba(231, 76, 60, 0.3);
+        }
+        
+        .video-options {
+            display: none;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .option-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #4cc9f0;
+            text-align: center;
+        }
+        
+        .option-description {
+            margin-bottom: 20px;
+            color: #b0b0b0;
+            text-align: center;
+        }
+        
+        .video-list {
+            margin-top: 40px;
+            background-color: rgba(15, 21, 37, 0.7);
+            border-radius: 15px;
+            padding: 25px;
+        }
+        
+        .list-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #4cc9f0;
+            text-align: center;
+        }
+        
+        .list-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .video-item {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .video-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+            border-color: rgba(76, 201, 240, 0.3);
+        }
+        
+        .video-item.active {
+            background-color: rgba(76, 201, 240, 0.15);
+            border-color: rgba(76, 201, 240, 0.5);
+        }
+        
+        .video-item-title {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: #f1f1f1;
+        }
+        
+        .video-item-description {
+            font-size: 0.9rem;
+            color: #a9a9a9;
+            margin-bottom: 10px;
+        }
+        
+        .video-item-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+        
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 0.9rem;
+            border-radius: 5px;
+        }
+        
+        .btn-danger {
+            background-color: rgba(231, 76, 60, 0.2);
+            color: #e74c3c;
+            border: 1px solid rgba(231, 76, 60, 0.3);
+        }
+        
+        .btn-danger:hover {
+            background-color: rgba(231, 76, 60, 0.3);
+            border-color: rgba(231, 76, 60, 0.5);
+        }
+        
+        .empty-list {
+            text-align: center;
+            padding: 40px;
+            color: #888;
+            font-style: italic;
+        }
+        
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            width: 100%;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .modal {
+                padding: 20px;
+            }
+            
+            .list-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .icon {
+            font-size: 1.2rem;
+        }
+        
+        .security-note {
+            background-color: rgba(255, 193, 7, 0.1);
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .security-note h4 {
+            color: #ffc107;
+            margin-bottom: 5px;
+        }
+        
+        .modal-type {
+            font-size: 0.9rem;
+            color: #4cc9f0;
+            text-align: center;
+            margin-bottom: 15px;
+            padding: 5px 10px;
+            background-color: rgba(76, 201, 240, 0.1);
+            border-radius: 5px;
+            display: inline-block;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-video"></i> Video Protection & Replacement System</h1>
+            <p class="subtitle">Secure video viewing with password-protected video replacement</p>
+        </header>
+        
+        <div class="video-container">
+            <video id="mainVideo" controls autoplay muted playsinline>
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-countryside-meadow-4075-large.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="video-info">
+                <h3 class="video-title" id="videoTitle">Default Landscape Video</h3>
+                <p id="videoDescription">This is a default video example. You can replace this video using the password.</p>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="btn btn-primary" id="replaceVideoBtn">
+                <i class="fas fa-exchange-alt icon"></i> Replace Video
+            </button>
+            <button class="btn btn-secondary" id="resetVideoBtn">
+                <i class="fas fa-redo icon"></i> Reset to Default
+            </button>
+            <button class="btn btn-secondary" id="manageVideosBtn">
+                <i class="fas fa-list icon"></i> Manage Videos
+            </button>
+        </div>
+        
+        <div class="video-list" id="videoListContainer" style="display: none;">
+            <h3 class="list-title"><i class="fas fa-film"></i> Video Library</h3>
+            <div class="list-container" id="videoList">
+                <!-- Video items will be generated here -->
+            </div>
+            <div class="empty-list" id="emptyListMessage">
+                <p>No uploaded videos yet. Upload videos using the "Replace Video" button.</p>
+            </div>
+            <div class="controls" style="margin-top: 20px;">
+                <button class="btn btn-secondary" id="closeVideoListBtn">
+                    <i class="fas fa-times icon"></i> Close Library
+                </button>
+            </div>
+        </div>
+        
+        <div class="security-note">
+            <h4><i class="fas fa-shield-alt"></i> Security Information</h4>
+            <p>Both video replacement and video management functions are protected by password. Uploaded videos are saved locally in your browser.</p>
+        </div>
+        
+        <!-- Password Modal for Replace Video -->
+        <div class="modal-overlay" id="replacePasswordModal">
+            <div class="modal">
+                <button class="btn-close close-replace-modal">&times;</button>
+                <div class="modal-header">
+                    <h2 class="modal-title"><i class="fas fa-lock"></i> Password Authentication</h2>
+                    <p class="modal-subtitle">Enter password to unlock video replacement function</p>
+                    <div class="modal-type">Video Replacement Access</div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="replacePasswordInput">Password</label>
+                    <input type="password" id="replacePasswordInput" placeholder="Enter password...">
+                    <div class="hint">Password is required to replace videos</div>
+                </div>
+                
+                <div class="password-status" id="replacePasswordStatus"></div>
+                
+                <button class="btn btn-primary" id="submitReplacePassword" style="width: 100%;">
+                    <i class="fas fa-key icon"></i> Verify Password
+                </button>
+                
+                <div class="video-options" id="replaceVideoOptions">
+                    <h3 class="option-title"><i class="fas fa-cloud-upload-alt"></i> Replace Video</h3>
+                    <p class="option-description">Choose a method to replace the video</p>
+                    
+                    <div class="input-group">
+                        <label for="videoTitleInput">Video Title</label>
+                        <input type="text" id="videoTitleInput" placeholder="Enter video title...">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="videoUrl">Video URL</label>
+                        <input type="url" id="videoUrl" placeholder="Enter video URL (MP4 format)...">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="videoUpload">Or upload video file</label>
+                        <input type="file" id="videoUpload" accept="video/*">
+                    </div>
+                    
+                    <button class="btn btn-primary" id="confirmReplace" style="width: 100%; margin-top: 10px;">
+                        <i class="fas fa-check icon"></i> Confirm Video Replacement
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Password Modal for Manage Videos -->
+        <div class="modal-overlay" id="managePasswordModal">
+            <div class="modal">
+                <button class="btn-close close-manage-modal">&times;</button>
+                <div class="modal-header">
+                    <h2 class="modal-title"><i class="fas fa-lock"></i> Password Authentication</h2>
+                    <p class="modal-subtitle">Enter password to unlock video management function</p>
+                    <div class="modal-type">Video Management Access</div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="managePasswordInput">Password</label>
+                    <input type="password" id="managePasswordInput" placeholder="Enter password...">
+                    <div class="hint">Password is required to manage videos</div>
+                </div>
+                
+                <div class="password-status" id="managePasswordStatus"></div>
+                
+                <button class="btn btn-primary" id="submitManagePassword" style="width: 100%;">
+                    <i class="fas fa-key icon"></i> Verify Password
+                </button>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Video Protection System &copy; 2023 | Password protected video management</p>
+            <p>Note: Uploaded videos are saved locally in your browser</p>
+        </footer>
+    </div>
+
+    <script>
+        // Get DOM elements
+        const mainVideo = document.getElementById('mainVideo');
+        const videoTitle = document.getElementById('videoTitle');
+        const videoDescription = document.getElementById('videoDescription');
+        const replaceVideoBtn = document.getElementById('replaceVideoBtn');
+        const resetVideoBtn = document.getElementById('resetVideoBtn');
+        const manageVideosBtn = document.getElementById('manageVideosBtn');
+        const closeVideoListBtn = document.getElementById('closeVideoListBtn');
+        
+        // Password modals
+        const replacePasswordModal = document.getElementById('replacePasswordModal');
+        const managePasswordModal = document.getElementById('managePasswordModal');
+        
+        // Replace video modal elements
+        const replacePasswordInput = document.getElementById('replacePasswordInput');
+        const submitReplacePassword = document.getElementById('submitReplacePassword');
+        const replacePasswordStatus = document.getElementById('replacePasswordStatus');
+        const replaceVideoOptions = document.getElementById('replaceVideoOptions');
+        
+        // Manage videos modal elements
+        const managePasswordInput = document.getElementById('managePasswordInput');
+        const submitManagePassword = document.getElementById('submitManagePassword');
+        const managePasswordStatus = document.getElementById('managePasswordStatus');
+        
+        // Video options elements
+        const videoUrl = document.getElementById('videoUrl');
+        const videoTitleInput = document.getElementById('videoTitleInput');
+        const videoUpload = document.getElementById('videoUpload');
+        const confirmReplace = document.getElementById('confirmReplace');
+        
+        // Video list elements
+        const videoListContainer = document.getElementById('videoListContainer');
+        const videoList = document.getElementById('videoList');
+        const emptyListMessage = document.getElementById('emptyListMessage');
+        
+        // Default video information
+        const defaultVideo = {
+            id: 'default',
+            src: "https://assets.mixkit.co/videos/preview/mixkit-countryside-meadow-4075-large.mp4",
+            title: "Default Landscape Video",
+            description: "This is a default video example. You can replace this video using the password.",
+            type: "default"
+        };
+        
+        // Current video information
+        let currentVideo = {
+            id: defaultVideo.id,
+            src: defaultVideo.src,
+            title: defaultVideo.title,
+            description: defaultVideo.description,
+            type: defaultVideo.type
+        };
+        
+        // Correct password for both functions
+        const correctPassword = "584657";
+        
+        // Video storage key for localStorage
+        const VIDEO_STORAGE_KEY = 'videoProtectionSystem_videos';
+        const CURRENT_VIDEO_KEY = 'videoProtectionSystem_currentVideo';
+        
+        // Load videos from localStorage
+        function loadVideosFromStorage() {
+            const savedVideos = localStorage.getItem(VIDEO_STORAGE_KEY);
+            const savedCurrentVideo = localStorage.getItem(CURRENT_VIDEO_KEY);
+            
+            // Load current video
+            if (savedCurrentVideo) {
+                try {
+                    const videoData = JSON.parse(savedCurrentVideo);
+                    
+                    // Check if it's the default video
+                    if (videoData.id === 'default') {
+                        currentVideo = { ...defaultVideo };
+                    } else {
+                        // Check if the video exists in the video library
+                        const videos = savedVideos ? JSON.parse(savedVideos) : [];
+                        const foundVideo = videos.find(v => v.id === videoData.id);
+                        
+                        if (foundVideo) {
+                            currentVideo = { ...foundVideo };
+                        } else {
+                            currentVideo = { ...defaultVideo };
+                        }
+                    }
+                    
+                    updateVideoPlayer();
+                } catch(e) {
+                    console.error("Unable to load saved video:", e);
+                    currentVideo = { ...defaultVideo };
+                }
+            } else {
+                currentVideo = { ...defaultVideo };
+            }
+        }
+        
+        // Save videos to localStorage
+        function saveVideosToStorage(videos) {
+            localStorage.setItem(VIDEO_STORAGE_KEY, JSON.stringify(videos));
+        }
+        
+        // Save current video to localStorage
+        function saveCurrentVideoToStorage() {
+            localStorage.setItem(CURRENT_VIDEO_KEY, JSON.stringify(currentVideo));
+        }
+        
+        // Get all videos from storage
+        function getAllVideos() {
+            const savedVideos = localStorage.getItem(VIDEO_STORAGE_KEY);
+            if (savedVideos) {
+                try {
+                    return JSON.parse(savedVideos);
+                } catch(e) {
+                    console.error("Unable to parse saved videos:", e);
+                    return [];
+                }
+            }
+            return [];
+        }
+        
+        // Generate a unique ID for videos
+        function generateVideoId() {
+            return 'vid_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+        }
+        
+        // Update video player
+        function updateVideoPlayer() {
+            mainVideo.src = currentVideo.src;
+            videoTitle.textContent = currentVideo.title;
+            videoDescription.textContent = currentVideo.description;
+            
+            // Reload video
+            mainVideo.load();
+            
+            // If it's the default video, mute and autoplay
+            if (currentVideo.type === "default") {
+                mainVideo.muted = true;
+                mainVideo.autoplay = true;
+            } else {
+                mainVideo.muted = false;
+                mainVideo.autoplay = true;
+            }
+            
+            // Save current video
+            saveCurrentVideoToStorage();
+            
+            // Update video list display if visible
+            if (videoListContainer.style.display === "block") {
+                updateVideoList();
+            }
+        }
+        
+        // Show replace video password modal
+        function showReplacePasswordModal() {
+            replacePasswordModal.style.display = "flex";
+            replacePasswordInput.value = "";
+            replacePasswordStatus.style.display = "none";
+            replaceVideoOptions.style.display = "none";
+            videoTitleInput.value = "";
+            videoUrl.value = "";
+            videoUpload.value = "";
+            replacePasswordInput.focus();
+        }
+        
+        // Show manage videos password modal
+        function showManagePasswordModal() {
+            managePasswordModal.style.display = "flex";
+            managePasswordInput.value = "";
+            managePasswordStatus.style.display = "none";
+            managePasswordInput.focus();
+        }
+        
+        // Hide replace video password modal
+        function hideReplacePasswordModal() {
+            replacePasswordModal.style.display = "none";
+        }
+        
+        // Hide manage videos password modal
+        function hideManagePasswordModal() {
+            managePasswordModal.style.display = "none";
+        }
+        
+        // Validate password for replace video
+        function validateReplacePassword() {
+            const password = replacePasswordInput.value.trim();
+            
+            // Check against the password
+            if (password === correctPassword) {
+                // Password correct
+                replacePasswordStatus.textContent = "Password verified successfully!";
+                replacePasswordStatus.className = "password-status success";
+                replacePasswordStatus.style.display = "block";
+                
+                // Show video replacement options
+                replaceVideoOptions.style.display = "block";
+                
+                // Scroll to options section
+                replaceVideoOptions.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            } else {
+                // Password incorrect
+                replacePasswordStatus.textContent = "Incorrect password. Please try again.";
+                replacePasswordStatus.className = "password-status error";
+                replacePasswordStatus.style.display = "block";
+                
+                // Clear input
+                replacePasswordInput.value = "";
+                replacePasswordInput.focus();
+            }
+        }
+        
+        // Validate password for manage videos
+        function validateManagePassword() {
+            const password = managePasswordInput.value.trim();
+            
+            // Check against the password
+            if (password === correctPassword) {
+                // Password correct
+                managePasswordStatus.textContent = "Password verified successfully!";
+                managePasswordStatus.className = "password-status success";
+                managePasswordStatus.style.display = "block";
+                
+                // Hide modal and show video list
+                setTimeout(() => {
+                    hideManagePasswordModal();
+                    showVideoList();
+                }, 800);
+            } else {
+                // Password incorrect
+                managePasswordStatus.textContent = "Incorrect password. Please try again.";
+                managePasswordStatus.className = "password-status error";
+                managePasswordStatus.style.display = "block";
+                
+                // Clear input
+                managePasswordInput.value = "";
+                managePasswordInput.focus();
+            }
+        }
+        
+        // Replace video
+        async function replaceVideo() {
+            let newVideoSrc = "";
+            let newVideoTitle = videoTitleInput.value.trim();
+            let newVideoDescription = "Custom uploaded video.";
+            
+            // Check if title is provided
+            if (newVideoTitle === "") {
+                alert("Please provide a title for the video!");
+                return;
+            }
+            
+            // Check URL input
+            if (videoUrl.value.trim() !== "") {
+                newVideoSrc = videoUrl.value.trim();
+                newVideoDescription = "Custom video added via URL.";
+            } 
+            // Check file upload
+            else if (videoUpload.files.length > 0) {
+                const file = videoUpload.files[0];
+                
+                // Check file type
+                if (!file.type.startsWith('video/')) {
+                    alert("Please select a valid video file!");
+                    return;
+                }
+                
+                // Check file size (limit to 50MB for browser storage)
+                if (file.size > 50 * 1024 * 1024) {
+                    alert("Video file is too large. Please select a file smaller than 50MB.");
+                    return;
+                }
+                
+                // Convert file to Base64 for storage
+                try {
+                    newVideoSrc = await fileToBase64(file);
+                    newVideoDescription = `Uploaded video: ${file.name} (${formatFileSize(file.size)})`;
+                } catch(e) {
+                    alert("Error processing video file. Please try again.");
+                    console.error("File conversion error:", e);
+                    return;
+                }
+            } else {
+                alert("Please provide a video URL or select a video file!");
+                return;
+            }
+            
+            // Generate ID for the new video
+            const newVideoId = generateVideoId();
+            
+            // Create video object
+            const newVideo = {
+                id: newVideoId,
+                src: newVideoSrc,
+                title: newVideoTitle,
+                description: newVideoDescription,
+                type: "custom",
+                timestamp: Date.now()
+            };
+            
+            // Get existing videos
+            const videos = getAllVideos();
+            
+            // Add new video
+            videos.push(newVideo);
+            
+            // Save to storage
+            saveVideosToStorage(videos);
+            
+            // Set as current video
+            currentVideo = { ...newVideo };
+            
+            // Update video player
+            updateVideoPlayer();
+            
+            // Hide modal
+            hideReplacePasswordModal();
+            
+            // Show success message
+            alert("Video successfully replaced and saved!");
+        }
+        
+        // Convert file to Base64
+        function fileToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = error => reject(error);
+            });
+        }
+        
+        // Format file size
+        function formatFileSize(bytes) {
+            if (bytes < 1024) return bytes + ' bytes';
+            else if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+            else return (bytes / 1048576).toFixed(1) + ' MB';
+        }
+        
+        // Reset video
+        function resetVideo() {
+            if (confirm("Are you sure you want to reset to the default video?")) {
+                // Restore default video
+                currentVideo = { ...defaultVideo };
+                
+                // Update video player
+                updateVideoPlayer();
+                
+                // Show success message
+                alert("Video reset to default!");
+            }
+        }
+        
+        // Show video list
+        function showVideoList() {
+            videoListContainer.style.display = "block";
+            updateVideoList();
+            
+            // Scroll to video list
+            videoListContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        
+        // Close video list
+        function closeVideoList() {
+            videoListContainer.style.display = "none";
+        }
+        
+        // Update video list display
+        function updateVideoList() {
+            const videos = getAllVideos();
+            
+            // Clear current list
+            videoList.innerHTML = "";
+            
+            if (videos.length === 0) {
+                emptyListMessage.style.display = "block";
+                return;
+            } else {
+                emptyListMessage.style.display = "none";
+            }
+            
+            // Create video items
+            videos.forEach(video => {
+                const videoItem = document.createElement('div');
+                videoItem.className = `video-item ${video.id === currentVideo.id ? 'active' : ''}`;
+                videoItem.dataset.id = video.id;
+                
+                const title = document.createElement('div');
+                title.className = 'video-item-title';
+                title.textContent = video.title;
+                
+                const description = document.createElement('div');
+                description.className = 'video-item-description';
+                description.textContent = video.description.length > 100 ? 
+                    video.description.substring(0, 100) + '...' : video.description;
+                
+                const timestamp = document.createElement('div');
+                timestamp.className = 'video-item-description';
+                timestamp.textContent = `Added: ${new Date(video.timestamp).toLocaleDateString()}`;
+                
+                const actions = document.createElement('div');
+                actions.className = 'video-item-actions';
+                
+                const playBtn = document.createElement('button');
+                playBtn.className = 'btn btn-small btn-primary';
+                playBtn.innerHTML = '<i class="fas fa-play"></i> Play';
+                playBtn.addEventListener('click', () => {
+                    currentVideo = { ...video };
+                    updateVideoPlayer();
+                    closeVideoList();
+                });
+                
+                const deleteBtn = document.createElement('button');
+                deleteBtn.className = 'btn btn-small btn-danger';
+                deleteBtn.innerHTML = '<i class="fas fa-trash"></i> Delete';
+                deleteBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    deleteVideo(video.id);
+                });
+                
+                actions.appendChild(playBtn);
+                actions.appendChild(deleteBtn);
+                
+                videoItem.appendChild(title);
+                videoItem.appendChild(description);
+                videoItem.appendChild(timestamp);
+                videoItem.appendChild(actions);
+                
+                videoList.appendChild(videoItem);
+            });
+            
+            // Add default video option
+            const defaultItem = document.createElement('div');
+            defaultItem.className = `video-item ${currentVideo.id === 'default' ? 'active' : ''}`;
+            defaultItem.dataset.id = 'default';
+            
+            const defaultTitle = document.createElement('div');
+            defaultTitle.className = 'video-item-title';
+            defaultTitle.textContent = defaultVideo.title;
+            
+            const defaultDescription = document.createElement('div');
+            defaultDescription.className = 'video-item-description';
+            defaultDescription.textContent = defaultVideo.description;
+            
+            const defaultActions = document.createElement('div');
+            defaultActions.className = 'video-item-actions';
+            
+            const defaultPlayBtn = document.createElement('button');
+            defaultPlayBtn.className = 'btn btn-small btn-primary';
+            defaultPlayBtn.innerHTML = '<i class="fas fa-play"></i> Play';
+            defaultPlayBtn.addEventListener('click', () => {
+                currentVideo = { ...defaultVideo };
+                updateVideoPlayer();
+                closeVideoList();
+            });
+            
+            defaultActions.appendChild(defaultPlayBtn);
+            
+            defaultItem.appendChild(defaultTitle);
+            defaultItem.appendChild(defaultDescription);
+            defaultItem.appendChild(defaultActions);
+            
+            videoList.appendChild(defaultItem);
+        }
+        
+        // Delete video
+        function deleteVideo(videoId) {
+            if (videoId === 'default') {
+                alert("Cannot delete the default video.");
+                return;
+            }
+            
+            if (confirm("Are you sure you want to delete this video?")) {
+                // Get videos from storage
+                const videos = getAllVideos();
+                
+                // Filter out the video to delete
+                const filteredVideos = videos.filter(v => v.id !== videoId);
+                
+                // Save updated list
+                saveVideosToStorage(filteredVideos);
+                
+                // If the deleted video was the current video, switch to default
+                if (currentVideo.id === videoId) {
+                    currentVideo = { ...defaultVideo };
+                    updateVideoPlayer();
+                }
+                
+                // Update video list display
+                updateVideoList();
+                
+                alert("Video deleted successfully!");
+            }
+        }
+        
+        // Event listeners
+        replaceVideoBtn.addEventListener('click', showReplacePasswordModal);
+        resetVideoBtn.addEventListener('click', resetVideo);
+        manageVideosBtn.addEventListener('click', showManagePasswordModal);
+        closeVideoListBtn.addEventListener('click', closeVideoList);
+        
+        // Replace video modal events
+        document.querySelectorAll('.close-replace-modal').forEach(btn => {
+            btn.addEventListener('click', hideReplacePasswordModal);
+        });
+        
+        document.querySelectorAll('.close-manage-modal').forEach(btn => {
+            btn.addEventListener('click', hideManagePasswordModal);
+        });
+        
+        submitReplacePassword.addEventListener('click', validateReplacePassword);
+        submitManagePassword.addEventListener('click', validateManagePassword);
+        confirmReplace.addEventListener('click', replaceVideo);
+        
+        // Press Enter to submit passwords
+        replacePasswordInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                validateReplacePassword();
+            }
+        });
+        
+        managePasswordInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                validateManagePassword();
+            }
+        });
+        
+        // Press Enter to confirm video replacement
+        videoUrl.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                replaceVideo();
+            }
+        });
+        
+        videoTitleInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                replaceVideo();
+            }
+        });
+        
+        // Close modals when clicking outside
+        replacePasswordModal.addEventListener('click', function(e) {
+            if (e.target === replacePasswordModal) {
+                hideReplacePasswordModal();
+            }
+        });
+        
+        managePasswordModal.addEventListener('click', function(e) {
+            if (e.target === managePasswordModal) {
+                hideManagePasswordModal();
+            }
+        });
+        
+        // Show file name when uploaded
+        videoUpload.addEventListener('change', function() {
+            if (this.files.length > 0) {
+                const fileName = this.files[0].name;
+                // Clear URL input since a file is selected
+                videoUrl.value = "";
+                
+                // Show file name preview
+                const label = this.previousElementSibling;
+                const originalText = label.textContent;
+                label.textContent = `Selected file: ${fileName}`;
+                
+                // Restore original text after 5 seconds
+                setTimeout(() => {
+                    label.textContent = originalText;
+                }, 5000);
+            }
+        });
+        
+        // Load videos from storage when page loads
+        window.addEventListener('DOMContentLoaded', function() {
+            loadVideosFromStorage();
+        });
+    </script>
+</body>
+</html>
